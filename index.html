@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="description"
         content="">
-  <meta name="keywords" content="GaussianBlender">
+  <meta name="keywords" content="InStyle">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>InStyle: Instant Appearance Stylization of 3D Shapes</title>
 
@@ -93,11 +93,11 @@
 
 
 <section class="hero">
-  <div class="hero-body">
+  <div class="hero-body" style="padding-bottom: 1rem;">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title" style="font-size: calc(3rem - 2pt);"><span style="background: linear-gradient(90deg, #00FFFF, #FF00FF, #9D00FF, #0080FF); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.01em;">I<span style="font-size: 0.72em;">N</span>S<span style="font-size: 0.72em;">TYLE</span></span>: Instant Appearance Stylization of 3D Shapes 🎨</h1>
+          <h1 class="title is-1 publication-title" style="font-size: calc(3rem - 2pt);"><span class="dnerf">In<span style="background: linear-gradient(90deg, #8B5CF6, #E8368F, #F5A623); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Style</span></span>: Instant Appearance Stylization of 3D Shapes</h1>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
               <a href="https://basakmelisocal.github.io/">Melis Öcal</a><sup>1</sup>,</span>
@@ -126,7 +126,7 @@
               <!-- PDF Link. -->
 
               <span class="link-block">
-                <a href="https://arxiv.org/abs/2512.03683"
+                <a href="https://instyle3d.github.io/"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="ai ai-arxiv"></i>
@@ -137,7 +137,7 @@
 
               <!-- Code Link. -->
               <span class="link-block">
-                <a href="https://github.com/gaussianblender/GaussianBlender"
+                <a href="https://github.com/instyle3d/InStyle"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fab fa-github"></i>
@@ -172,65 +172,70 @@
     </div>
   </div>
 </section>-->
-<!--
-<section class="section">
+<section class="section" style="padding-top: 0;">
   <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered" style="margin-top: 2rem;">
+    <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <div class="pipeline overview">
-          <img src="./images/teaser4.gif" style="margin-bottom: 15px;">
+          <img src="./images/teaser4.gif" style="margin-bottom: 15px; transform: translateX(4.5%);">
         </div>
       </div>
     </div>
+  </div>
+</section>
 
+
+<section class="section">
+  <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">TLDR</h2>
         <div class="content has-text-justified">
           <ul>
-            <li>We introduce, <span class="dnerf">GaussianBlender</span>, a diffusion-based, feed-forward 3D Gaussian splat editor that delivers high-quality stylization instantly at inference, fully eliminates per-asset test-time optimization, 
-              generalizes to out-of-domain inputs, supports practical interactive use and large-scale production.</li>
-            <li>We propose an effective strategy for learning 3D diffusion priors in structured, disentangled latent spaces -  decoupling appearance from geometry with controlled information sharing - to enable controllable edits and simplify Gaussian parameter learning.</li>
+            <li>We introduce <span class="dnerf">InStyle</span>, a diffusion-based feed-forward 3DGS style editor that delivers geometry-preserving, multi-view-consistent stylization in a single pass (~0.26 s), 
+              without per-asset test-time optimization, while generalizing to unseen assets and real-world captures.</li>
+            <li>We learn a structured geometry&ndash;appearance factorized latent space from spatially grouped Gaussians with controlled cross-branch sharing, and distill a frozen 2D editor through multi-view distribution matching for coherent 3D appearance editing.</li>
           </ul>
         </div>
       </div>
     </div>
+  </div>
+</section>
 
 
-
-    <div class="columns is-centered has-text-centered" style="margin-top: 2rem;">
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Overview</h2>
         <div class="pipeline overview">
           <img src="./images/arch3.gif" style="margin-bottom: 15px;">
-          <p class="content has-text-justified"><b>Overview of our method.</b> <b><span style="color: #1084c7;">(1) Latent space learning:</span></b> Given input Gaussians, our method first groups them based on spatial proximity and and encodes 
-            into group-structured disentangled latent spaces, with controlled cross-branch feature sharing. <b><span style="color: #f73ba3;">(2) Latent diffusion pre-training:</span></b>  A denoiser then learns to denoise the noisy appearance 
-            latent conditioned on a text embedding. <b><span style="color: #f78c3b;">(3) Latent editing:</span></b> Once 3D priors are captured, denoiser is further trained to learn an editing function that maps the input appearance 
-            latent to a modified latent, guided by the geometry latent. At <b><span style="color: #66b2b2;">inference</span></b>, <span class="dnerf">GaussianBlender</span> generates modified high-quality, 
-            3D-consistent assets from text prompts in a single feed-forward pass instantly, fully eliminating test-time optimization. Trainable models at each stage are denoted.</p>
+          <p class="content has-text-justified"><b>Overview of our method.</b> <b><span style="color: #1084c7;">(1) Latent space learning:</span></b> Given input Gaussians, our method first groups them based on spatial proximity and encodes them 
+            into group-structured disentangled latent spaces, with controlled cross-branch feature sharing. <b><span style="color: #f73ba3;">(2) Latent diffusion pre-training:</span></b> A denoiser learns to denoise the noisy appearance 
+            latent conditioned on a text embedding, capturing 3D appearance priors. <b><span style="color: #f78c3b;">(3) Latent editing:</span></b> Once 3D priors are captured, the denoiser is adapted into an editing function that maps the input appearance 
+            latent to a modified latent, guided by the geometry latent and trained via multi-view distribution-matching distillation from a frozen 2D editor. At <b><span style="color: #66b2b2;">inference</span></b>, <span class="dnerf">InStyle</span> generates high-quality, 
+            3D-consistent stylizations from text prompts in a single feed-forward pass, fully eliminating test-time optimization. Trainable models at each stage are denoted.</p>
         </div>
       </div>
     </div>
-
+  </div>
 </section>
--->
-<!--
+
+
 <section class="section">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Results</h2>
 
     <div class="columns is-multiline is-centered">
       
--->
 <!-- Row 1 -->
-<!--
       <div class="column is-one-quarter">
-        <iframe src="images/iframe1.html" width="100%" height="300px" frameborder="0"></iframe>
-        <p class="has-text-centered" style="font-size: 0.9em;"><b>Input Asset</b></p>
+        <iframe src="images/iframe19.html" width="100%" height="300px" frameborder="0"></iframe>
+        <p class="has-text-centered" style="font-size: 0.9em;"><b>Original</b></p>
       </div>
       <div class="column is-one-quarter">
-        <iframe src="images/iframe2.html" width="100%" height="300px" frameborder="0"></iframe>
-        <p class="has-text-centered" style="font-size: 1.0em;"><b><span style="background: linear-gradient(90deg, #0F52BA, #4682B4); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: italic; font-family: 'Bradley Hand', cursive; display: inline-block; font-weight: 900; -webkit-text-stroke: 0.1px #0F52BA;">"Make it Starry Night Van Gogh painting style."</span></b></p>
+        <iframe src="images/iframe20.html" width="100%" height="300px" frameborder="0"></iframe>
+        <p class="has-text-centered" style="font-size: 1.0em;"><b><span style="color: #EFBF04; font-style: italic; font-family: 'Bradley Hand', cursive; font-weight: 900; -webkit-text-stroke: 0.1px #EFBF04;">"Make it golden coloured."</span></b></p>
       </div>
 
       <div class="column is-one-quarter">
@@ -243,9 +248,7 @@
       </div>
 
       
--->
 <!-- Row 2 -->
-<!--
       <div class="column is-one-quarter">
         <iframe src="images/iframe7.html" width="100%" height="300px" frameborder="0"></iframe>
         <p class="has-text-centered" style="font-size: 0.9em;"><b>Input Asset</b></p>
@@ -282,6 +285,7 @@
 		  </b>
 		</p>
       </div>
+<!-- pop art neon duotone pair hidden
 
 
       <div class="column is-one-quarter">
@@ -292,6 +296,7 @@
         <iframe src="images/iframe10.html" width="100%" height="300px" frameborder="0"></iframe>
         <p class="has-text-centered" style="font-size: 1.0em;"><b><span style="background: linear-gradient(90deg, #FF10F0, #39FF14); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: italic; font-family: 'Bradley Hand', cursive; display: inline-block; font-weight: 900; -webkit-text-stroke: 0.1px #FF10F0;">"Make it pop art neon duotone."</span></b></p>
       </div>
+-->
     
 
 
@@ -323,9 +328,8 @@
       </div>
 
       
--->
 <!-- Row 4 -->
-<!--
+<!-- marble pair hidden
       <div class="column is-one-quarter">
         <iframe src="images/iframe13.html" width="100%" height="300px" frameborder="0"></iframe>
         <p class="has-text-centered" style="font-size: 0.9em;"><b>Input</b></p>
@@ -334,14 +338,15 @@
         <iframe src="images/iframe14.html" width="100%" height="300px" frameborder="0"></iframe>
         <p class="has-text-centered" style="font-size: 1.0em;"><b><span style="color: #9370DB; font-style: italic; font-family: 'Bradley Hand', cursive; font-weight: 900; -webkit-text-stroke: 0.1px #9370DB;">"Make it marble."</span></b>
       </div>
+-->
 
       <div class="column is-one-quarter">
-        <iframe src="images/iframe19.html" width="100%" height="300px" frameborder="0"></iframe>
-        <p class="has-text-centered" style="font-size: 0.9em;"><b>Original</b></p>
+        <iframe src="images/iframe1.html" width="100%" height="300px" frameborder="0"></iframe>
+        <p class="has-text-centered" style="font-size: 0.9em;"><b>Input Asset</b></p>
       </div>
       <div class="column is-one-quarter">
-        <iframe src="images/iframe20.html" width="100%" height="300px" frameborder="0"></iframe>
-        <p class="has-text-centered" style="font-size: 1.0em;"><b><span style="color: #EFBF04; font-style: italic; font-family: 'Bradley Hand', cursive; font-weight: 900; -webkit-text-stroke: 0.1px #EFBF04;">"Make it golden coloured."</span></b></p>
+        <iframe src="images/iframe2.html" width="100%" height="300px" frameborder="0"></iframe>
+        <p class="has-text-centered" style="font-size: 1.0em;"><b><span style="background: linear-gradient(90deg, #0F52BA, #4682B4); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: italic; font-family: 'Bradley Hand', cursive; display: inline-block; font-weight: 900; -webkit-text-stroke: 0.1px #0F52BA;">"Make it Starry Night Van Gogh painting style."</span></b></p>
       </div>
 
 
@@ -350,8 +355,6 @@
 
   </div>
 </section>
--->
-<!--
 <section class="section">
   <div class="container is-max-widescreen">
 
@@ -367,7 +370,7 @@
 
         <div class="content has-text-centered">
           <p>
-            With its ~0.26 second inference time, <span class="dnerf">GaussianBlender</span> supports interactive scene editing ⚡
+            With its ~0.26 second inference time, <span class="dnerf">InStyle</span> supports interactive scene editing ⚡
           </p>
         </div>
       </div>
@@ -389,6 +392,21 @@
 </section>
 
 
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Real-world Generalization</h2>
+        <div class="content has-text-centered">
+          <img src="./images/scenesplat.jpg" style="margin-bottom: 15px; width: 100%;">
+          <p class="content has-text-justified"><span class="dnerf">InStyle</span> generalizes to complex real-world 3DGS scenes by extracting target objects, stylizing them, and reinserting them into the original scene despite clutter and capture artifacts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
@@ -401,17 +419,16 @@
 </code></pre>
   </div>
 </section>
--->
 
 
 <footer class="footer">
   <div class="container">
     <div class="content has-text-centered">
       <a class="icon-link"
-         href="https://arxiv.org/abs/2512.03683">
+         href="https://instyle3d.github.io/">
         <i class="fas fa-file-pdf"></i>
       </a>
-      <a class="icon-link" href="https://github.com/gaussianblender/GaussianBlender">
+      <a class="icon-link" href="https://github.com/instyle3d/InStyle">
         <i class="fab fa-github"></i>
       </a>
     </div>
